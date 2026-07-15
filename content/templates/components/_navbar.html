@@ -1,0 +1,137 @@
+<nav class="sticky top-0 z-20 bg-white border-b border-gray-200" aria-label="Main navigation">
+   <div class="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between h-16">
+
+      <!-- Logo -->
+      <a href="{% url 'home' %}"
+         class="text-gray-900 font-bold text-xl tracking-tight focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 rounded">
+         Blog
+      </a>
+
+      <!-- Desktop nav -->
+      <ul class="hidden lg:flex items-center gap-7 text-sm text-gray-600 font-medium">
+         <li>
+            <a href="{% url 'home' %}"
+               class="hover:text-gray-900 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 rounded">Home</a>
+         </li>
+         <li>
+            <a href="{% url 'create_blog' %}"
+               class="hover:text-gray-900 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 rounded">Write</a>
+         </li>
+         <li>
+            <a href="{% url 'about' %}"
+               class="hover:text-gray-900 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 rounded">About</a>
+         </li>
+      </ul>
+
+      <!-- Desktop auth -->
+      <div class="hidden lg:flex items-center gap-4">
+         {% if user.is_authenticated %}
+         <div class="relative group">
+            <a href="{% url 'profile' %}"
+               class="flex items-center justify-center size-9 rounded-full bg-gray-900 text-white text-sm font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2 select-none overflow-hidden">
+               {% if user.profile.profile_picture %}
+               <img src="{{ user.profile.profile_picture.url }}" class="w-full h-full object-cover" />
+               {% else %}
+               {{ user.username|first|upper }}
+               {% endif %}
+            </a>
+            <!-- Dropdown -->
+            <div class="absolute right-0 top-full mt-2 w-44 bg-white border border-gray-200 rounded-xl shadow-lg py-1.5 opacity-0 invisible group-focus-within:opacity-100 group-focus-within:visible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+               <p class="px-4 py-2 text-xs text-gray-400 font-medium truncate border-b border-gray-100">{{ user.username }}</p>
+               <a href="{% url 'profile' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors">Profile</a>
+               <a href="{% url 'create_blog' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors">Write</a>
+               <form method="post" action="{% url 'logout' %}">
+                  {% csrf_token %}
+                  <button type="submit" class="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors">Sign out</button>
+               </form>
+            </div>
+         </div>
+         {% else %}
+         <a href="{% url 'login' %}"
+            class="text-sm text-gray-600 font-medium hover:text-gray-900 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 rounded">Sign in</a>
+         <a href="/register/"
+            class="text-sm font-semibold text-white bg-green-600 hover:bg-green-700 transition-colors px-5 py-2 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2">Get started</a>
+         {% endif %}
+      </div>
+
+      <!-- Mobile hamburger -->
+      <button type="button" aria-controls="collapseMenu" aria-expanded="false" aria-haspopup="true" id="toggleOpen"
+         class="lg:hidden p-1 rounded text-gray-500 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 cursor-pointer">
+         <span class="sr-only">Open main menu</span>
+         <svg class="size-6 fill-current" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path fill-rule="evenodd"
+               d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
+               clip-rule="evenodd" />
+         </svg>
+      </button>
+   </div>
+
+   <!-- Mobile menu drawer -->
+   <div id="collapseMenu" tabindex="-1"
+      class="hidden fixed inset-0 z-50 lg:hidden">
+      <!-- Backdrop -->
+      <div id="menuBackdrop" class="absolute inset-0 bg-black/30"></div>
+      <!-- Panel -->
+      <div
+         class="absolute top-0 right-0 h-full w-72 max-w-full bg-white shadow-xl flex flex-col outline-none">
+         <div class="flex items-center justify-between px-5 h-16 border-b border-gray-200">
+            <a href="{% url 'home' %}" class="font-bold text-lg text-gray-900">Blog</a>
+            <button type="button" id="toggleClose"
+               class="p-1 rounded text-gray-500 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 cursor-pointer">
+               <span class="sr-only">Close menu</span>
+               <svg class="size-5 fill-current" viewBox="0 0 329.269 329" xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true">
+                  <path
+                     d="M194.8 164.77 323.013 36.555c8.343-8.34 8.343-21.825 0-30.164-8.34-8.34-21.825-8.34-30.164 0L164.633 134.605 36.422 6.391c-8.344-8.34-21.824-8.34-30.164 0-8.344 8.34-8.344 21.824 0 30.164l128.21 128.215L6.259 292.984c-8.344 8.34-8.344 21.825 0 30.164a21.27 21.27 0 0 0 15.082 6.25c5.46 0 10.922-2.09 15.082-6.25l128.21-128.214 128.216 128.214a21.27 21.27 0 0 0 15.082 6.25c5.46 0 10.922-2.09 15.082-6.25 8.343-8.34 8.343-21.824 0-30.164zm0 0" />
+               </svg>
+            </button>
+         </div>
+         <ul class="flex flex-col p-6 gap-6 text-sm font-medium text-gray-700">
+            <li><a href="{% url 'home' %}" class="hover:text-gray-900 transition-colors">Home</a></li>
+            <li><a href="{% url 'create_blog' %}" class="hover:text-gray-900 transition-colors">Write</a></li>
+            <li><a href="{% url 'about' %}" class="hover:text-gray-900 transition-colors">About</a></li>
+         </ul>
+         <div class="mt-auto p-6 border-t border-gray-200 flex flex-col gap-3">
+            {% if user.is_authenticated %}
+            <a href="{% url 'profile' %}" class="flex items-center gap-3 mb-1">
+               <span class="flex items-center justify-center size-9 rounded-full bg-gray-900 text-white text-sm font-semibold select-none overflow-hidden shrink-0">
+                  {% if user.profile.profile_picture %}
+                  <img src="{{ user.profile.profile_picture.url }}" class="w-full h-full object-cover" />
+                  {% else %}
+                  {{ user.username|first|upper }}
+                  {% endif %}
+               </span>
+               <span class="text-sm font-medium text-gray-800">{{ user.username }}</span>
+            </a>
+            <a href="{% url 'profile' %}"
+               class="text-sm font-medium text-center text-gray-700 py-2.5 rounded-full border border-gray-300 hover:bg-gray-50 transition-colors">Profile</a>
+            <a href="{% url 'create_blog' %}"
+               class="text-sm font-medium text-center text-gray-700 py-2.5 rounded-full border border-gray-300 hover:bg-gray-50 transition-colors">Write</a>
+            <form method="post" action="{% url 'logout' %}">
+               {% csrf_token %}
+               <button type="submit" class="w-full text-sm font-semibold text-center text-red-600 border border-red-200 hover:bg-red-50 transition-colors py-2.5 rounded-full">Sign out</button>
+            </form>
+            {% else %}
+            <a href="{% url 'login' %}"
+               class="text-sm font-medium text-center text-gray-700 py-2.5 rounded-full border border-gray-300 hover:bg-gray-50 transition-colors">Sign in</a>
+            <a href="/register/"
+               class="text-sm font-semibold text-center text-white bg-green-600 hover:bg-green-700 transition-colors py-2.5 rounded-full">Get started</a>
+            {% endif %}
+         </div>
+      </div>
+   </div>
+</nav>
+
+<script>
+   (function () {
+      var open = document.getElementById('toggleOpen');
+      var close = document.getElementById('toggleClose');
+      var backdrop = document.getElementById('menuBackdrop');
+      var menu = document.getElementById('collapseMenu');
+      function openMenu() { menu.classList.remove('hidden'); open.setAttribute('aria-expanded', 'true'); }
+      function closeMenu() { menu.classList.add('hidden'); open.setAttribute('aria-expanded', 'false'); }
+      if (open) open.addEventListener('click', openMenu);
+      if (close) close.addEventListener('click', closeMenu);
+      if (backdrop) backdrop.addEventListener('click', closeMenu);
+   })();
+</script>
